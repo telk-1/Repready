@@ -2357,10 +2357,31 @@ async function checkIncomingReferral() {
    if (ref) {
      localStorage.setItem('ptrain_pending_ref', ref);
    }
-   if (vid || ref) {
+   // Which screen the link wants to open on. Someone sent ptrain.app from a DM
+   // or a caption was promised a plan, not a landing page — ?go=build drops
+   // them straight on the form instead of making them tap through the welcome
+   // screen and then the home hero. Held in memory only: it must not persist,
+   // or every later visit would reopen the form.
+   const go = params.get('go');
+   if (go) {
+     window.__ptrainGo = String(go).slice(0, 20).replace(/[^a-z]/gi, '').toLowerCase();
+   }
+   if (vid || ref || go) {
      // clean the URL so it doesn't resend on every reload
      window.history.replaceState({}, '', window.location.pathname);
    }
+ } catch(e) {}
+}
+
+// Open the screen a ?go= link asked for. Only the screens it makes sense to
+// land a newcomer on — never pricing, never a paid tab.
+function applyDeepLink() {
+ try {
+   const GO_TABS = { build: 'generate', plan: 'plan', coach: 'chat' };
+   const tab = GO_TABS[window.__ptrainGo];
+   if (!tab) return;
+   window.__ptrainGo = null;
+   if (typeof showTab === 'function') showTab(tab);
  } catch(e) {}
 }
 
@@ -2458,6 +2479,9 @@ function finishOnboarding() {
  const el = document.getElementById('onboarding');
  if (el) el.style.display = 'none';
  try { localStorage.setItem('ptrain_onboarded','1'); } catch(e) {}
+ // If they arrived on a ?go= link, the welcome button is their one tap —
+ // it lands on the screen they were promised, not on the home hero.
+ applyDeepLink();
 }
 
 // ── 4-WEEK BLOCK ENGINE ────────────────────────────────────────────────
@@ -2756,7 +2780,9 @@ async function submitEnquiry() {
        email: email,
        location: (document.getElementById('enq-where').value || '').trim(),
        message: (document.getElementById('enq-msg').value || '').trim(),
-       source: state.src || ''
+       // was state.src, which is never set anywhere — every in-person enquiry
+       // arrived with a blank source. captureVideoSource() sets state.source.
+       source: state.source || ''
      })
    });
    const data = await res.json().catch(() => ({}));
@@ -3376,5 +3402,9 @@ function sharePTrain() {
 
 (function(){var f=document.getElementById('founding-card');if(f&&f.innerHTML.indexOf('STRIPE_LIFETIME'+'_LINK')>-1)f.style.display='none';})();
 try { captureVideoSource(); maybeShowShopPicker(); } catch(e) {}
+// Returning visitors never see the welcome screen, so their ?go= link is
+// applied here instead. New visitors get it from finishOnboarding() when they
+// tap through, so this is a no-op for them — applyDeepLink clears itself.
+try { if (!document.getElementById('onboarding') || document.getElementById('onboarding').style.display === 'none') applyDeepLink(); } catch(e) {}
 window.__ptrainComplete = true; // ← end-of-file marker: if this line is missing, the upload was truncated
 </script></body></html>
