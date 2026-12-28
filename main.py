@@ -2837,7 +2837,8 @@ def generate():
                     'code': 'PLAN_LIMIT_REACHED'
                 }})), 403
 
-        if body.get('profile'):
+        is_plan = bool(body.get('profile'))
+        if is_plan:
             messages = [{'role': 'user', 'content': build_prompt(body['profile'])}]
             system = None
         else:
@@ -2847,7 +2848,16 @@ def generate():
             # Model is fixed server-side — never trust a client-supplied model
             # name, since that could be used to request a more expensive model.
             'model': 'claude-sonnet-4-6',
-            'max_tokens': min(int(body.get('max_tokens', 6000)), 8000),
+            # A full plan is much bigger than the 6000 the browser asks for. A
+            # stored 5-day plan measured 16,192 characters of model output —
+            # roughly 5,000 tokens — and that was generated BEFORE the
+            # warmupSets and backoff rules were added to the prompt. Those
+            # pushed a 5- or 6-day plan past 6,000, so the JSON was cut off
+            # mid-structure, the browser could not parse it, and the user saw
+            # "Couldn't generate your plan." The ceiling is set here rather
+            # than in the page so the fix reaches phones still running a
+            # cached copy of the old JavaScript.
+            'max_tokens': 8000 if is_plan else min(int(body.get('max_tokens', 6000)), 8000),
             'messages': messages,
         }
         if system:
@@ -2863,10 +2873,21 @@ def generate():
             timeout=180,
         )
         result = anthropic_response.json()
+        # A cut-off plan and a good one used to look identical from outside:
+        # the Anthropic reply is handed back with a 200 whatever it contains,
+        # so the access log showed a clean request either way and there was no
+        # way to tell a broken generation from a working one.
+        truncated = bool(is_plan and result.get('stop_reason') == 'max_tokens')
+        print('[generate] plan=%s status=%s stop=%s out_tokens=%s truncated=%s'
+              % (is_plan, anthropic_response.status_code, result.get('stop_reason'),
+                 (result.get('usage') or {}).get('output_tokens'), truncated), flush=True)
         # Only count it against their quota if this was an actual full plan
         # generation (has a profile) that genuinely succeeded — not chat
-        # messages, and not a failed/errored call.
-        if email and body.get('profile') and anthropic_response.status_code == 200 and not result.get('error'):
+        # messages, not a failed/errored call, and not one that was cut off.
+        # A truncated reply never reaches the user as a plan, so charging for
+        # it meant a free user burned their single allowance on an error and
+        # was then asked to upgrade.
+        if email and is_plan and not truncated and anthropic_response.status_code == 200 and not result.get('error'):
             # ONE free refinement per person. The app asks them for the detail
             # they skipped, so the app pays for the rebuild — charging a free
             # user their only plan for answering our own question would be a
@@ -2875,6 +2896,12 @@ def generate():
                 _mark_refine_used(email, current_plan, plans_used)
             else:
                 increment_plans_used(email, current_plan, plans_used)
+        # Hand back a plain reason rather than a half-written plan the page
+        # will fail to parse into the generic "something went wrong".
+        if truncated:
+            return cors(jsonify({'error': {'message':
+                'That plan ran longer than the generator can finish in one go. '
+                'Try one fewer training day, or a shorter session length, and build it again.'}})), 502
         return cors(jsonify(result))
     except Exception as e:
         return cors(jsonify({'error': {'message': str(e)}})), 500
