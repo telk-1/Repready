@@ -634,6 +634,25 @@ def send_html(name):
     resp.headers['Pragma'] = 'no-cache'
     return resp
 
+@app.route('/coaching')
+def coaching():
+    """The 1:1 coaching page — the only place on the site that states a price
+    and takes an application. Every social post points here."""
+    return send_html('coaching.html')
+
+
+@app.route('/lp/<path:name>')
+def coaching_asset(name):
+    """Serves the coaching page's own video loops and posters from lp/.
+    The name is pattern-matched rather than passed straight through, so a
+    crafted path cannot reach anything outside that folder."""
+    if not re.fullmatch(r'[a-z0-9][a-z0-9._-]{0,60}\.(mp4|jpg|png|webp)', name or ''):
+        return ('', 404)
+    resp = send_from_directory(os.path.join(BASE_DIR, 'lp'), name)
+    resp.headers['Cache-Control'] = 'public, max-age=604800'
+    return resp
+
+
 @app.route('/')
 def home():
     resp_headers = {'Cache-Control': 'no-store, must-revalidate', 'Pragma': 'no-cache'}
@@ -739,6 +758,7 @@ def sitemap():
     xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://ptrain.app/</loc><priority>1.0</priority></url>
+<url><loc>https://ptrain.app/coaching</loc><priority>0.9</priority></url>
 <url><loc>https://ptrain.app/business</loc><priority>0.9</priority></url>
 <url><loc>https://ptrain.app/free-workout-plan</loc><priority>0.8</priority></url>
 <url><loc>https://ptrain.app/ai-personal-trainer</loc><priority>0.8</priority></url>

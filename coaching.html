@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Online 1:1 Strength Coaching with Tel Kershaw | London</title>
+<meta name="description" content="Online 1:1 strength coaching from a London coach. A programme built round your gym, your week and your body, form checked on video, rebuilt every four weeks. Applications only.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ptrain.app/coaching">
+<meta property="og:title" content="Online 1:1 Strength Coaching with Tel Kershaw">
+<meta property="og:description" content="You've trained for years. You're not getting stronger. Online coaching built round your gym, your week and your body.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ptrain.app/coaching">
+<meta property="og:image" content="https://ptrain.app/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#141210;      /* the rubber track */
+  --iron:#201d1a;       /* rack steel */
+  --edge:#312c27;
+  --chalk:#f2eee6;
+  --muted:#9b9287;
+  --strip:#f2c200;      /* Gymbox Bank strip lighting */
+  --oxide:#9c4420;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--floor);color:var(--chalk);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+h1,h2,h3,.num{font-family:'Inter Tight','Inter',-apple-system,sans-serif;letter-spacing:-0.035em;line-height:1.02}
+a{color:inherit}
+p{max-width:62ch}
+
+/* ---- top bar: one action, nothing else ---- */
+.bar{position:sticky;top:0;z-index:40;background:rgba(20,18,16,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.mark{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:17px;letter-spacing:-0.04em}
+.mark span{color:var(--strip)}
+.btn{
+  display:inline-block;background:var(--strip);color:#191511;
+  font-weight:800;font-size:15px;text-decoration:none;
+  padding:14px 26px;border-radius:4px;border:0;cursor:pointer;
+  font-family:'Inter Tight',sans-serif;letter-spacing:-0.02em;
+  transition:background .15s ease;
+}
+.btn:hover,.btn:focus-visible{background:#ffd42b}
+.bar .btn{padding:10px 18px;font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--strip);outline-offset:3px}
+
+/* ---- hero ---- */
+.hero{padding:72px 0 0;position:relative}
+.hero::before{
+  content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);
+  width:680px;height:340px;background:var(--strip);opacity:.07;filter:blur(90px);
+  pointer-events:none;
+}
+h1{font-size:clamp(38px,7.4vw,74px);font-weight:900;max-width:16ch}
+.hero .sub{margin-top:22px;font-size:clamp(17px,2.3vw,20px);color:#cfc7bb;max-width:52ch}
+.hero .act{margin-top:34px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cred{font-size:14px;color:var(--muted);line-height:1.5;max-width:30ch}
+
+/* ---- three loops ---- */
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:52px 0 0}
+.shot{position:relative;border-radius:5px;overflow:hidden;background:var(--iron);aspect-ratio:9/16}
+.shot video{width:100%;height:100%;object-fit:cover;display:block}
+.shot .tag{position:absolute;left:12px;right:10px;bottom:10px;z-index:2}
+.shot b{
+  display:block;
+  font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(22px,3.6vw,34px);
+  letter-spacing:-0.045em;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.85);
+}
+.shot i{
+  display:block;margin-top:3px;font-style:normal;
+  font-size:11px;line-height:1.25;color:#efe7da;
+  text-shadow:0 1px 8px rgba(0,0,0,.9);letter-spacing:.01em;
+}
+.shot::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);z-index:1}
+
+/* ---- sections ---- */
+section{padding:84px 0}
+.rule{border:0;border-top:1px solid var(--edge);margin:0}
+h2{font-size:clamp(27px,4.4vw,42px);font-weight:900;max-width:19ch}
+.lede{margin-top:18px;color:#cfc7bb;font-size:18px}
+.body p+p{margin-top:16px}
+.body{color:#c6bdb1;margin-top:20px}
+
+/* recognition list — real sentences, not feature bullets */
+.recog{margin-top:30px;display:grid;gap:0}
+.recog li{
+  list-style:none;padding:19px 0 19px 26px;border-top:1px solid var(--edge);
+  position:relative;color:#d7cfc3;max-width:60ch;
+}
+.recog li:last-child{border-bottom:1px solid var(--edge)}
+.recog li::before{content:"";position:absolute;left:0;top:27px;width:11px;height:2px;background:var(--strip)}
+
+/* what you get */
+.gets{margin-top:36px;display:grid;gap:30px;grid-template-columns:repeat(2,1fr)}
+.get h3{font-size:20px;font-weight:800;letter-spacing:-0.03em}
+.get p{margin-top:8px;color:#b9b0a4;font-size:16px}
+
+/* ---- prices ---- */
+.tiers{margin-top:38px;display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.tier{border:1px solid var(--edge);padding:26px 22px 24px;background:var(--iron);border-radius:5px;display:flex;flex-direction:column}
+.tier.pick{border-color:var(--strip);background:#241f17}
+.tier h3{font-size:16px;font-weight:800;color:#e8e0d4;letter-spacing:-0.02em}
+.price{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:40px;letter-spacing:-0.05em;margin-top:12px;line-height:1}
+.price small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.tier ul{margin-top:16px;padding:0;list-style:none;flex:1}
+.tier li{font-size:14.5px;color:#b9b0a4;padding:6px 0 6px 18px;position:relative;line-height:1.45}
+.tier li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:1px;background:#6f665b}
+.tier.pick li::before{background:var(--strip)}
+.flag{font-size:12px;font-weight:700;color:var(--strip);letter-spacing:.02em;margin-bottom:4px;font-family:'Inter Tight',sans-serif}
+.terms{margin-top:22px;font-size:14.5px;color:var(--muted);max-width:56ch}
+
+/* ---- the anchor tier: the one thing on the page allowed to shout ---- */
+.headline-tier{
+  margin-top:30px;border:1px solid var(--strip);border-radius:6px;
+  background:linear-gradient(180deg,#241f16,#1b1813);padding:34px 28px 30px;
+  position:relative;overflow:hidden;
+}
+.headline-tier::before{
+  content:"";position:absolute;top:-120px;right:-80px;width:340px;height:240px;
+  background:var(--strip);opacity:.09;filter:blur(70px);pointer-events:none;
+}
+.ht-price{
+  font-family:'Inter Tight',sans-serif;font-weight:900;
+  font-size:clamp(52px,9vw,84px);letter-spacing:-0.055em;line-height:.95;
+}
+.ht-price small{font-size:clamp(15px,2vw,19px);font-weight:500;color:var(--muted);letter-spacing:0}
+.ht-list{margin:22px 0 0;padding:0;list-style:none;max-width:52ch}
+.ht-list li{
+  font-size:16.5px;color:#d7cfc3;padding:9px 0 9px 20px;position:relative;line-height:1.45;
+}
+.ht-list li::before{content:"";position:absolute;left:0;top:19px;width:9px;height:2px;background:var(--strip)}
+.ht-note{margin-top:20px;color:var(--muted);font-size:15px;max-width:54ch}
+.headline-tier .btn{margin-top:24px}
+
+/* ---- not for you ---- */
+.nope{margin-top:28px;display:grid;gap:0}
+.nope li{
+  list-style:none;padding:17px 0 17px 28px;border-top:1px solid var(--edge);
+  position:relative;color:#b9b0a4;max-width:62ch;font-size:16px;
+}
+.nope li:last-child{border-bottom:1px solid var(--edge)}
+.nope li::before{
+  content:"";position:absolute;left:0;top:25px;width:12px;height:2px;background:var(--oxide)
+}
+
+/* ---- form ---- */
+.apply{background:var(--iron);border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+form{margin-top:30px;max-width:540px}
+label{display:block;font-size:14px;font-weight:700;color:#ddd5c9;margin:18px 0 7px;font-family:'Inter Tight',sans-serif}
+input,textarea{
+  width:100%;background:#17140f;border:1px solid var(--edge);color:var(--chalk);
+  font:inherit;font-size:16px;padding:13px 14px;border-radius:4px;
+}
+input::placeholder,textarea::placeholder{color:#6e665b}
+textarea{min-height:104px;resize:vertical}
+form .btn{margin-top:24px;width:100%;font-size:16px;padding:16px}
+.small{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:48ch}
+#say{margin-top:18px;font-size:16px;display:none;line-height:1.5}
+#say.ok{display:block;color:var(--strip)}
+#say.bad{display:block;color:#e8835f}
+
+footer{padding:40px 0 56px;color:#6e665b;font-size:13.5px}
+footer a{color:#8e857a}
+
+@media (max-width:760px){
+  section{padding:58px 0}
+  .hero{padding:48px 0 0}
+  .gets{grid-template-columns:1fr;gap:24px}
+  .tiers{grid-template-columns:1fr}
+  .reel{gap:8px;margin-top:38px}
+  .hero .act{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* --- added 30 Dec: credibility, process, guarantee, capacity, FAQ --- */
+.who{margin-top:34px;display:grid;gap:26px;grid-template-columns:1fr 1fr}
+.who p{color:#b9b0a4;font-size:16px;line-height:1.65;max-width:52ch}
+.steps{margin-top:34px;display:grid;gap:0;counter-reset:st}
+.steps li{
+  list-style:none;counter-increment:st;padding:22px 0 22px 56px;
+  border-top:1px solid var(--edge);position:relative;max-width:62ch;
+}
+.steps li:last-child{border-bottom:1px solid var(--edge)}
+.steps li::before{
+  content:counter(st);position:absolute;left:0;top:21px;
+  font-family:'Inter Tight',sans-serif;font-weight:900;font-size:19px;
+  color:var(--strip);width:34px;
+}
+.steps b{display:block;color:var(--chalk);font-size:17px;margin-bottom:5px}
+.steps span{color:#b9b0a4;font-size:15px;line-height:1.6}
+.safe{
+  margin-top:34px;border:1px solid var(--edge);border-left:3px solid var(--strip);
+  background:#1b1813;padding:28px 26px;max-width:64ch;
+}
+.safe h3{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:20px;
+  letter-spacing:-0.02em;color:var(--chalk);margin:0 0 10px}
+.safe p{color:#b9b0a4;font-size:16px;line-height:1.65;margin:0 0 10px}
+.safe p:last-child{margin-bottom:0}
+.cap{margin-top:26px;color:#8d8578;font-size:15px;line-height:1.6;max-width:58ch}
+.faq{margin-top:34px}
+.faq details{border-top:1px solid var(--edge)}
+.faq details:last-of-type{border-bottom:1px solid var(--edge)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:20px 34px 20px 0;position:relative;
+  color:var(--chalk);font-size:17px;font-weight:600;max-width:62ch;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:6px;top:18px;color:var(--strip);
+  font-size:21px;font-weight:400;line-height:1;
+}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{color:#b9b0a4;font-size:16px;line-height:1.65;max-width:62ch;margin:0 0 20px}
+@media(max-width:720px){ .who{grid-template-columns:1fr;gap:18px} }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="mark">Train with <span>Tel</span></div>
+    <a class="btn" href="#apply">Apply</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>You've trained for years. You're not getting stronger.</h1>
+    <p class="sub">Online 1:1 strength coaching from a London coach. Built round the gym you actually walk into, the week you actually have, and the body you've actually got.</p>
+    <div class="act">
+      <a class="btn" href="#apply">Apply for a place</a>
+      <div class="cred">Tel Kershaw · 8 years qualified · REPs registered<br>Coaching from Gymbox Bank, City of London</div>
+    </div>
+
+    <div class="reel">
+      <div class="shot">
+        <video src="/lp/v-lunge.mp4" poster="/lp/p-lunge.jpg" muted loop playsinline preload="metadata" aria-label="Walking lunges carrying a 40kg kettlebell in each hand"></video>
+        <div class="tag"><b>40kg</b><i>in each hand</i></div>
+      </div>
+      <div class="shot">
+        <video src="/lp/v-squat.mp4" poster="/lp/p-squat.jpg" muted loop playsinline preload="metadata" aria-label="A paused back squat with 70kg"></video>
+        <div class="tag"><b>70kg</b><i>paused, no bounce</i></div>
+      </div>
+      <div class="shot">
+        <video src="/lp/v-jump.mp4" poster="/lp/p-jump.jpg" muted loop playsinline preload="metadata" aria-label="Loaded frog jumps carrying a 30kg sandbag"></video>
+        <div class="tag"><b>30kg</b><i>loaded jumps</i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>If you recognise any of this, we should talk.</h2>
+    <ul class="recog">
+      <li>You've trained three times a week for two years and you look and lift roughly the same as when you started.</li>
+      <li>You're running a programme off the internet that doesn't fit your gym's kit, your working week or your shoulder.</li>
+      <li>You work late, you travel, and anything that assumes Monday, Wednesday, Friday has fallen apart by Tuesday.</li>
+      <li>You're stronger than most people you know and still weaker than you were at thirty.</li>
+      <li>Nobody has ever watched you lift and told you what you're actually doing wrong.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>Most people don't need to train harder. They need to be loaded properly.</h2>
+    <div class="body">
+      <p>Walk through any commercial gym and you'll see the same thing. People on machines, moving weights they could move all day, calling it a session. It's comfortable, it's safe, and it changes nothing — which is exactly why it's so popular.</p>
+      <p>Everyone I coach works the big compound movements and gets progressively loaded. That's true of the twenty-six-year-old and it's true of the clients I've got in their fifties, who squat and pull heavier than most men half their age. The weight going up over time is the whole thing. Everything else is detail.</p>
+      <p>What that looks like for you depends on your gym, your history and what your joints will tolerate — which is the part a downloaded programme can't know and I can.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>What you actually get</h2>
+    <div class="gets">
+      <div class="get">
+        <h3>A programme built for you</h3>
+        <p>Your gym's equipment, your available days, your injury history, your current numbers. Rebuilt every four weeks against what you've actually lifted — not a template with your name typed into it.</p>
+      </div>
+      <div class="get">
+        <h3>Your lifts checked on video</h3>
+        <p>You film the set, I watch it and send back the cues. This is the single fastest thing that changes how someone lifts, and it's the part nearly every online coach skips.</p>
+      </div>
+      <div class="get">
+        <h3>A call in the diary</h3>
+        <p>An actual appointment where we look at the numbers together and decide what changes, rather than a chat window you hope somebody reads.</p>
+      </div>
+      <div class="get">
+        <h3>Me on WhatsApp in between</h3>
+        <p>For the Tuesday the hotel gym has no barbell, the week your back is grumbling, or the moment you're stood in front of a rack unsure whether to add weight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>Private Client</h2>
+    <p class="lede">Four places. Everything below, plus me in the room.</p>
+    <div class="headline-tier">
+      <div class="ht-price">£2,500<small> / month</small></div>
+      <ul class="ht-list">
+        <li>Two sessions a week with me in person at Gymbox Bank</li>
+        <li>Programming for every day you're not with me</li>
+        <li>Lifts reviewed on video between sessions</li>
+        <li>A registered nutritionist I work with, not me guessing</li>
+        <li>My number. Same-day answer, whatever the question</li>
+      </ul>
+      <p class="ht-note">For people whose time is worth more than the fee. Three months minimum, and I'll tell you honestly on the call whether you need this or whether something below will do the job.</p>
+      <a class="btn" href="#apply">Apply for a place</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>Online, wherever you train</h2>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Programme</h3>
+        <div class="price">£149<small> / month</small></div>
+        <ul>
+          <li>Programme built for you, rebuilt every 4 weeks</li>
+          <li>Video form checks</li>
+          <li>WhatsApp support</li>
+          <li>Monthly written review</li>
+        </ul>
+      </div>
+      <div class="tier pick">
+        <div class="flag">Most people start here</div>
+        <h3>Coaching</h3>
+        <div class="price">£249<small> / month</small></div>
+        <ul>
+          <li>Everything in Programme</li>
+          <li>A video call every fortnight</li>
+          <li>Weekly check-in on your numbers</li>
+          <li>Priority on messages</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3>Private</h3>
+        <div class="price">£399<small> / month</small></div>
+        <ul>
+          <li>Everything in Coaching</li>
+          <li>A 30-minute call every week</li>
+          <li>Direct line to me, same day</li>
+          <li>Limited places</li>
+        </ul>
+      </div>
+    </div>
+    <p class="terms">Three months minimum on all three. One month isn't long enough to show you anything worth paying for, and I'd rather tell you that now than take your money for four weeks.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>In person, on the floor at Gymbox Bank</h2>
+    <p class="lede">If you're in the City, train with me properly. Blocks are valid twelve months, 24 hours' notice to move a session, and I'll split the payment across months if that suits you better.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>10 sessions</h3>
+        <div class="price">£850<small> · £85 each</small></div>
+        <ul>
+          <li>Enough to rebuild how you move</li>
+          <li>Screening and consultation first</li>
+        </ul>
+      </div>
+      <div class="tier pick">
+        <div class="flag">Where most people land</div>
+        <h3>35 sessions</h3>
+        <div class="price">£2,800<small> · £80 each</small></div>
+        <ul>
+          <li>Twice a week for four months</li>
+          <li>Long enough to change your numbers, not just your week</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3>50 sessions</h3>
+        <div class="price">£4,000<small> · £80 each</small></div>
+        <ul>
+          <li>Twice a week for six months</li>
+          <li>The one that actually rebuilds someone</li>
+        </ul>
+      </div>
+    </div>
+    <p class="terms">20 sessions sits between the first two at £1,640. Gymbox membership is separate and yours — but you don't need one to come in for the first session, and if you're not a member I'll sort you the cheapest way in.</p>
+  </div>
+</section>
+
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>Who you'd be working with</h2>
+    <div class="who">
+      <p>Eight years qualified, on the floor at Gymbox in London. REPs registered, with endorsed CPD in injury prevention and sustainable training, fitness testing, consultation, and kettlebell, suspension, core and medicine ball work.</p>
+      <p>I coach people in person every week, and that's the point — everything I send you online is the same thing I'd put you through if you were standing in front of me. It isn't theory and it isn't a template with your name at the top.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>What happens after you apply</h2>
+    <ol class="steps">
+      <li><b>I read it and reply myself</b><span>Usually the same day. No autoresponder, no sales sequence, no one else answering on my behalf.</span></li>
+      <li><b>We talk properly, free</b><span>Twenty minutes on a call. I want to know what you train on, what's gone wrong before, and what you're actually chasing. If I don't think I'm the right person, I'll tell you then.</span></li>
+      <li><b>Your first block is written</b><span>Built to your gym, your days and your history. You start that week, and we adjust it from the footage you send back.</span></li>
+    </ol>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>No contract, no lock-in</h2>
+    <div class="safe">
+      <h3>Month to month, cancel whenever</h3>
+      <p>There's no minimum term and nothing to sign. If it isn't working for you, you tell me and it stops at the end of that month.</p>
+      <p>And if I don't think I can get you where you want to go, I'll say so on the call rather than take your money and find out later.</p>
+    </div>
+    <p class="cap">Places are limited by how many people I can properly look after alongside the clients I train in person. When I'm full, applications go on a waiting list rather than getting a worse version of the coaching.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>Questions people ask before they start</h2>
+    <div class="faq">
+      <details><summary>How is this different from an app or a programme I could download?</summary>
+        <p>An app gives the same block to everyone and never watches you lift. I write yours around the kit you actually have and the days you can actually train, then I watch your sets and change it. When your left side gives out before your right, an app doesn't notice. I do.</p>
+      </details>
+      <details><summary>My gym's badly equipped, and I travel a lot.</summary>
+        <p>Then we build it around that. I'd rather write a block you can complete in the gym you're standing in than a perfect one you can only half do. Tell me what's in there and what weeks you're away, and that's what you get.</p>
+      </details>
+      <details><summary>I've got an old injury. Is this safe for me?</summary>
+        <p>Say so on the form. Endorsed CPD in injury prevention is part of what I do, and most of the people I train are working around something. I'm not a physio and I won't treat you — but if you're cleared to train, I'll load you in a way that respects it rather than ignoring it.</p>
+      </details>
+      <details><summary>How much time does it take each week?</summary>
+        <p>Three or four sessions, 45 to 60 minutes. More than that isn't what's been stopping you. Most people's progress isn't limited by hours in the gym, it's limited by what they're doing with those hours.</p>
+      </details>
+      <details><summary>How do you actually see my lifts if you're not there?</summary>
+        <p>You film your working sets on your phone and send them. It takes seconds and it's the whole thing that makes this work — it's the difference between coaching and a PDF.</p>
+      </details>
+      <details><summary>What if I go quiet for a couple of weeks?</summary>
+        <p>You'll hear from me. Life happens and nobody's perfect for twelve months straight. What I won't do is let you drift off and keep taking the money.</p>
+      </details>
+      <details><summary>Will you write my diet?</summary>
+        <p>No. I'm not a nutritionist and I won't pretend to be one. I'll coach the habits around training that make the biggest difference, and if you need proper nutrition work I'll tell you to go and see someone qualified to do it.</p>
+      </details>
+      <details><summary>Am I tied in?</summary>
+        <p>No. Month to month, cancel whenever. If it's not worth it, it should be easy to stop.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <h2>This isn't for you if</h2>
+    <ul class="nope">
+      <li>You want a meal plan. I coach training and the habits around it. I'm not a nutritionist and I won't pretend to be one.</li>
+      <li>You want to be told six weeks will do it. It won't, and anyone who says otherwise is selling you something.</li>
+      <li>You won't film your sets. If I can't see you lift, I'm guessing, and you're paying me not to guess.</li>
+      <li>You're in London and free to train in person. Say so on the form — I'll get you on the floor at Gymbox Bank instead. It's better, and I'd rather tell you that than take the online money.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="wrap">
+    <h2>Apply for a place</h2>
+    <p class="lede">Tell me where you're at. I read these myself and reply personally — usually the same day.</p>
+    <form id="f" novalidate>
+      <label for="n">Your name</label>
+      <input id="n" name="name" type="text" autocomplete="name" required placeholder="Alex Hart">
+
+      <label for="e">Email</label>
+      <input id="e" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
+
+      <label for="l">Where are you based?</label>
+      <input id="l" name="location" type="text" autocomplete="address-level2" placeholder="Manchester — or London if you're local">
+
+      <label for="m">What are you training for, and what's got in the way so far?</label>
+      <textarea id="m" name="message" placeholder="Where you train, how often, what you're chasing, anything that's held you back."></textarea>
+
+      <button class="btn" type="submit" id="go">Send my application</button>
+      <p class="small">No payment now and nothing automated. You'll get a reply from me, and if I don't think I can help you I'll say so.</p>
+      <p id="say" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Train with Tel · Coaching from Gymbox Bank, City of London · REPs registered<br>
+    <a href="/">PTrain</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Loops play only when on screen, and never when the visitor asked for less motion.
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = [].slice.call(document.querySelectorAll('.shot video'));
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v = e.target;
+        if (e.isIntersecting) { v.play().catch(function(){}); } else { v.pause(); }
+      });
+    }, {threshold:0.25});
+    vids.forEach(function(v){ io.observe(v); });
+  }
+
+  var form = document.getElementById('f'),
+      say  = document.getElementById('say'),
+      go   = document.getElementById('go');
+
+  function tell(msg, ok){ say.textContent = msg; say.className = ok ? 'ok' : 'bad'; }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('n').value.trim(),
+        email= document.getElementById('e').value.trim(),
+        loc  = document.getElementById('l').value.trim(),
+        msg  = document.getElementById('m').value.trim();
+
+    if (!name)  { tell('I need a name to reply to.', false); document.getElementById('n').focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { tell('That email address looks wrong — check it and send again.', false); document.getElementById('e').focus(); return; }
+
+    go.disabled = true; go.textContent = 'Sending…';
+    fetch('/api/enquiry', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ name:name, email:email, location:loc, message:msg, source:'coaching-page' })
+    }).then(function(r){
+      if (!r.ok) throw new Error('bad status');
+      form.reset();
+      tell('Got it. I\u2019ll read it myself and come back to you \u2014 usually the same day.', true);
+      go.textContent = 'Sent';
+    }).catch(function(){
+      go.disabled = false; go.textContent = 'Send my application';
+      tell('That didn\u2019t send. Email me directly at tel@ptrain.app and I\u2019ll pick it up.', false);
+    });
+  });
+})();
+</script>
+</body>
+</html>
